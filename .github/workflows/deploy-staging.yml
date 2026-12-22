@@ -1,0 +1,17 @@
+name: Deploy staging
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to staging
+        run: |
+          state=$(cat deploy/staging.state)
+          echo "deploy state: $state"
+          if [ "$state" = ok ]; then echo "deployed"; exit 0; fi
+          if [ "$state" = slow ]; then sleep 300; fi
+          echo "::error::deploy target did not answer"
+          exit 1
