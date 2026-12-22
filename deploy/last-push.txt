@@ -1,1 +1,1 @@
-Production deploy workflow retired
+Kitap Sepeti staging deploy (PR B live test, push 1)
