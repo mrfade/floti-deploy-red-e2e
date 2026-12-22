@@ -1,1 +1,1 @@
-Kitap Sepeti staging deploy (PR B live test, push 1)
+Kitap Sepeti staging deploy (PR B live test, push 2)
