@@ -1,0 +1,10 @@
+name: Deploy live
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: shop-live
+    steps:
+      - name: Deploy (echo only)
+        run: echo "would deploy to shop-live"

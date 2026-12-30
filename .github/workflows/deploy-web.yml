@@ -1,0 +1,10 @@
+name: Deploy web
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: web-live
+    steps:
+      - name: Deploy (echo only)
+        run: echo "would deploy to web-live"
