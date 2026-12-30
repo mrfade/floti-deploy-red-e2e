@@ -5,13 +5,13 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment: staging
     steps:
       - uses: actions/checkout@v4
-      - name: Deploy to staging
+      - name: Deploy (echo only)
         run: |
           state=$(cat deploy/staging.state)
           echo "deploy state: $state"
           if [ "$state" = ok ]; then echo "deployed"; exit 0; fi
-          if [ "$state" = slow ]; then sleep 300; fi
           echo "::error::deploy target did not answer"
           exit 1

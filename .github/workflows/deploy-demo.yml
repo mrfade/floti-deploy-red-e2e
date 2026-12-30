@@ -1,0 +1,9 @@
+name: Deploy demo
+on:
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish (echo only)
+        run: echo "would publish to https://demo.kitapsepeti.example"
